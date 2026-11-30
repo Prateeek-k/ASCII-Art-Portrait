@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living ASCII Portrait + IG Music Trimmer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="overlay">
+    <div class="terminal-box">
+      <p class="blink">> LIVING ASCII STUDIO v4.0_</p>
+      <button id="startBtn">[ LAUNCH STUDIO ]</button>
+    </div>
+  </div>
+
+  <!-- Instagram-Style Audio Trimmer Modal -->
+  <div id="trimmerModal" class="hidden">
+    <div class="trimmer-card">
+      <div class="trimmer-header">
+        <span id="trackTitle">song.mp3</span>
+        <span id="timeRangeDisplay">0:00 - 0:15</span>
+      </div>
+
+      <!-- Draggable Waveform Scrubber -->
+      <div class="waveform-wrapper" id="waveformWrapper">
+        <canvas id="waveCanvas"></canvas>
+        <div id="selectionWindow">
+          <div class="handle left"></div>
+          <div id="playhead"></div>
+          <div class="handle right"></div>
+        </div>
+      </div>
+
+      <div class="trimmer-footer">
+        <div class="duration-pills">
+          <button class="dur-btn active" data-dur="15">15s</button>
+          <button class="dur-btn" data-dur="30">30s</button>
+          <button class="dur-btn" data-dur="45">45s</button>
+          <button class="dur-btn" data-dur="0">Full</button>
+        </div>
+        <button id="doneTrimBtn" class="done-btn">Done ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Bottom Control HUD -->
+  <div id="hud" class="hidden">
+    <label class="btn">
+      Video/Photo <input type="file" id="mediaInput" accept="video/*,image/*" hidden>
+    </label>
+    <label class="btn">
+      Song <input type="file" id="audioInput" accept="audio/*" hidden>
+    </label>
+    <button id="openTrimmerBtn" class="btn accent">✂ Trim Song</button>
+
+    <div class="slider-group">
+      <span>Detail:</span>
+      <input type="range" id="resSlider" min="120" max="280" value="190" step="10">
+    </div>
+
+    <div class="slider-group">
+      <span>Zoom:</span>
+      <input type="range" id="zoomSlider" min="0.8" max="2.5" value="1.0" step="0.05">
+    </div>
+
+    <button id="replayBtn" class="btn">Replay</button>
+    <button id="colorBtn" class="btn">Silver</button>
+    <button id="playPauseBtn" class="btn">Pause</button>
+  </div>
+
+  <canvas id="asciiCanvas"></canvas>
+
+  <video id="srcVideo" src="portrait.mp4" loop muted playsinline crossorigin="anonymous" hidden></video>
+  <audio id="bgMusic" src="song.mp3" crossorigin="anonymous"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

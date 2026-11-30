@@ -1,0 +1,285 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000000;
+  color: #e0e0e0;
+  font-family: 'Consolas', 'Courier New', monospace;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+}
+
+canvas#asciiCanvas {
+  display: block;
+  cursor: grab;
+}
+
+canvas#asciiCanvas:active {
+  cursor: grabbing;
+}
+
+/* Intro Overlay */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  transition: opacity 0.5s ease;
+}
+
+.terminal-box {
+  text-align: center;
+  border: 1px solid #444;
+  padding: 40px 60px;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+}
+
+.blink {
+  margin-bottom: 22px;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: #fff;
+  animation: blinker 1.2s linear infinite;
+}
+
+@keyframes blinker {
+  50% { opacity: 0.2; }
+}
+
+#startBtn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 12px 28px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#startBtn:hover {
+  background: #fff;
+  color: #000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+/* Instagram-Style Song Trimmer Card */
+#trimmerModal {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(540px, 92vw);
+}
+
+.trimmer-card {
+  background: rgba(18, 18, 20, 0.94);
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(14px);
+}
+
+.trimmer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+}
+
+#trackTitle {
+  color: #fff;
+  font-weight: bold;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#timeRangeDisplay {
+  color: #00ffcc;
+  font-size: 0.78rem;
+}
+
+.waveform-wrapper {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  background: #0b0b0d;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #222;
+}
+
+#waveCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Draggable Selection Window */
+#selectionWindow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 25%;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.58);
+  cursor: grab;
+}
+
+#selectionWindow:active {
+  cursor: grabbing;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 24px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.handle.left { left: 4px; }
+.handle.right { right: 4px; }
+
+#playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 2px;
+  background: #00ffcc;
+  box-shadow: 0 0 8px #00ffcc;
+}
+
+.trimmer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.duration-pills {
+  display: flex;
+  gap: 6px;
+}
+
+.dur-btn {
+  background: #1c1c1f;
+  color: #aaa;
+  border: 1px solid #333;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dur-btn.active, .dur-btn:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  font-weight: bold;
+}
+
+.done-btn {
+  background: #00ffcc;
+  color: #000;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.done-btn:hover {
+  box-shadow: 0 0 12px rgba(0, 255, 204, 0.6);
+}
+
+/* Bottom HUD */
+#hud {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+  background: rgba(14, 14, 16, 0.88);
+  padding: 8px 14px;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.btn {
+  background: #18181b;
+  color: #ddd;
+  border: 1px solid #333;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: 0.2s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn.accent {
+  border-color: #00ffcc;
+  color: #00ffcc;
+}
+
+.btn.accent:hover {
+  background: #00ffcc;
+  color: #000;
+}
+
+.slider-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.73rem;
+  color: #aaa;
+}
+
+input[type="range"] {
+  width: 60px;
+  accent-color: #fff;
+  cursor: pointer;
+}
