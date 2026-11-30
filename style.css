@@ -1,0 +1,305 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000000;
+  color: #e0e0e0;
+  font-family: 'Consolas', 'Courier New', monospace;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+}
+
+canvas#asciiCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+canvas#asciiCanvas:active {
+  cursor: grabbing;
+}
+
+/* Intro Overlay */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 20;
+  transition: opacity 0.5s ease;
+}
+
+.terminal-box {
+  text-align: center;
+  border: 1px solid #444;
+  padding: 32px 28px;
+  width: min(420px, 92vw);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.08);
+}
+
+.blink {
+  margin-bottom: 20px;
+  font-size: clamp(0.85rem, 3.5vw, 1rem);
+  letter-spacing: 1.5px;
+  color: #fff;
+  animation: blinker 1.2s linear infinite;
+}
+
+@keyframes blinker {
+  50% { opacity: 0.2; }
+}
+
+#startBtn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#startBtn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Instagram-Style Song Trimmer Card */
+#trimmerModal {
+  position: fixed;
+  bottom: 92px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(540px, 94vw);
+}
+
+.trimmer-card {
+  background: rgba(18, 18, 20, 0.95);
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(14px);
+}
+
+.trimmer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+}
+
+#trackTitle {
+  color: #fff;
+  font-weight: bold;
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#timeRangeDisplay {
+  color: #00ffcc;
+  font-size: 0.75rem;
+}
+
+.waveform-wrapper {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  background: #0b0b0d;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #222;
+}
+
+#waveCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#selectionWindow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 25%;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.58);
+  cursor: grab;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 22px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.handle.left { left: 4px; }
+.handle.right { right: 4px; }
+
+#playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  width: 2px;
+  background: #00ffcc;
+  box-shadow: 0 0 8px #00ffcc;
+}
+
+.trimmer-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.duration-pills {
+  display: flex;
+  gap: 5px;
+}
+
+.dur-btn {
+  background: #1c1c1f;
+  color: #aaa;
+  border: 1px solid #333;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.dur-btn.active, .dur-btn:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  font-weight: bold;
+}
+
+.done-btn {
+  background: #00ffcc;
+  color: #000;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive Bottom HUD */
+#hud {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 10;
+  width: min(760px, 95vw);
+  background: rgba(14, 14, 16, 0.9);
+  padding: 8px 10px;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.btn {
+  background: #18181b;
+  color: #ddd;
+  border: 1px solid #333;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn.accent {
+  border-color: #00ffcc;
+  color: #00ffcc;
+}
+
+.slider-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  color: #aaa;
+}
+
+input[type="range"] {
+  width: 68px;
+  accent-color: #fff;
+  cursor: pointer;
+}
+
+@media (min-width: 720px) {
+  #hud {
+    flex-direction: row;
+    width: auto;
+    bottom: 16px;
+    padding: 8px 14px;
+    gap: 10px;
+  }
+
+  .hud-row {
+    width: auto;
+    flex-wrap: nowrap;
+  }
+
+  #trimmerModal {
+    bottom: 68px;
+  }
+}
